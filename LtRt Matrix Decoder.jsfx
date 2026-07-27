@@ -1,7 +1,7 @@
 // JSFX plugin hosted at https://github.com/MPdecode/LtRtMatrixDecoder
 
 desc: LtRt Matrix Decoder with Logic Steering
-version: 0.2
+version: 0.21
 
 slider1:20<0,50,1>Surround Delay (ms)
 slider2:80<0,200,10>Bass Crossover (Hz)
@@ -9,10 +9,10 @@ slider3:200<100,500,10>Control Low Cut (Hz)
 slider4:10000<5000,15000,100>Control High Cut (Hz)
 slider5:7000<5000,10000,100>Surround Low Pass Filter (Hz)
 slider6:0<0,1,1{Full Logic LRCS (5.1), LRC}>Mode
-slider7:1<0,2,0.1>Steering Strength 
+slider7:2<0,2,0.1>Steering Strength 
 slider8:-3<-20,0,1>Output Gain (dB)
 slider9:-3<-20,0,1>Surround Level (dB)
-slider10:1<0,1,1{Off,On}>Soft Clip
+slider10:0<0,1,1{Off,On}>Soft Clip
 slider11:1<0,1,1{Off,On}>Show/Hide GUI
 
 in_pin:Lt
