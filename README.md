@@ -31,10 +31,10 @@ The plugin offers the following sliders for customization:
 - **Control High Cut (Hz)** (5000–15000 Hz, default: 10000 Hz): Sets the low-pass filter cutoff frequency for the control signal, limiting high-frequency content in the steering logic.
 - **Surround Low Pass Filter (Hz)** (5000–10000 Hz, default: 7000 Hz): Applies a low-pass filter to the surround channel, with a default of 7000 Hz per Dolby’s guidelines.
 - **Mode** (Full Logic LRCS (5.1) or LRC, default: Full Logic LRCS): Toggles between 4.0 LRCS decoding (5.1 output) or LRC decoding (no surround output). Both modes output in SMPTE channel order.
-- **Steering Strength** (0–2, default: 1): Controls the intensity of the logic-based steering.
+- **Steering Strength** (0–2, default: 2): Controls the intensity of the logic-based steering.
 - **Output Gain (dB)** (-20–0 dB, default: -3 dB): Adjusts the overall output gain for all channels.
 - **Surround Level (dB)** (-20–0 dB, default: -3 dB): Applies additional gain to the mono surround channel (in LS and RS), on top of the Output Gain. The default value of -3 dB aligns with Dolby’s 5.1-Channel Production Guidelines.
-- **Soft Clip** (Off/On, default: On): Enables or disables the Soft Clip function.
+- **Soft Clip** (Off/On, default: Off): Enables or disables the Soft Clip function.
 - **Show/Hide GUI** (Off/On, default: On): Toggles the graphical interface, which displays output level meters for FL, FR, C, and S, and a plot of the steering direction.
 
 ## Installation and Usage
@@ -55,6 +55,12 @@ The plugin offers the following sliders for customization:
 - Although this plugin was primarily developed to decode 2.0 LtRt, it can also be used to upmix standard stereo audio. However, results may vary, so please monitor the output carefully. When working with audio that is not matrix-encoded, it is advisable to use the LRC mode to generate a center channel for 3.0 playback.
 
 ## Version History
+
+### v0.21
+
+- Minor update changing two default values.
+- Soft clip is now disabled by default.
+- Steering strength now defaults to 2 to more closely align with the performance required for film audio.
 
 ### v0.2
 
