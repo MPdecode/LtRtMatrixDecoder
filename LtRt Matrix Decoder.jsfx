@@ -1,7 +1,7 @@
 // JSFX plugin hosted at https://github.com/MPdecode/LtRtMatrixDecoder
 
 desc: LtRt Matrix Decoder with Logic Steering
-version: 0.21
+version: 0.3
 
 slider1:20<0,50,1>Surround Delay (ms)
 slider2:80<0,200,10>Bass Crossover (Hz)
@@ -429,12 +429,19 @@ gfx_rect(0, 0, gfx_w, gfx_h);
   gfx_drawstr("R");
   gfx_x = center_x - 5; gfx_y = center_y - plot_size/2 - 15;
   gfx_drawstr("F");
+  
+  // Grey out "B" label when in LRC mode
+  (slider6 == 1) ? gfx_set(1, 1, 1, 0.2) : gfx_set(1, 1, 1, 1);
   gfx_x = center_x - 5; gfx_y = center_y + plot_size/2 + 7;
   gfx_drawstr("B");
 
   // Plot point
   lr_norm = lr_db / max_db;
   fb_norm = fb_db / max_db;
+  
+  // No visible rear steering in LRC mode
+  (slider6 == 1) ? fb_norm = max(0, fb_norm);
+  
   half = plot_size / 2;
   pos_x = center_x - lr_norm * half;
   pos_y = center_y - fb_norm * half;
