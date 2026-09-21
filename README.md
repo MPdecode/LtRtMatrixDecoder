@@ -56,6 +56,11 @@ The plugin offers the following sliders for customization:
 
 ## Version History
 
+### v0.3
+
+- Updated the GUI to more accurately reflect LRC mode. The Steering Direction meter now shows steering within the L, F and R plots, with B (back) now greyed out.
+- Underlying DSP code remains the same.
+
 ### v0.21
 
 - Minor update changing two default values.
