@@ -2,7 +2,9 @@
 
 ## Overview
 
-The **LtRt Matrix Decoder with Logic Steering** is an experimental JSFX plugin designed for decoding 2.0 LtRt (Left Total, Right Total) matrix-encoded audio, such as Dolby Stereo, into 4.0 LCRS (Left, Center, Right, Surround), packaged within a 5.1 container. This plugin aims to emulate the logic-based steering techniques found in cinema sound processors, drawing inspiration from Dolby's white papers and the pioneering matrix decoding work by Jim Fosgate. The plugin has been tested against industry equipment, including a Dolby Surround Decoder Unit Model SDU4. 
+The **LtRt Matrix Decoder with Logic Steering** is an experimental JSFX plugin designed for decoding 2.0 LtRt (Left Total, Right Total) matrix-encoded audio, such as Dolby Stereo, into 4.0 LCRS (Left, Center, Right, Surround), packaged within a 5.1 container. This plugin aims to emulate the logic-based steering techniques found in cinema sound processors, drawing inspiration from Dolby's white papers and the pioneering matrix decoding work by Jim Fosgate. 
+
+The plugin has been tested against industry equipment, including a Dolby Surround Decoder Unit Model SDU4. 
 
 ## Background
 
