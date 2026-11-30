@@ -15,7 +15,7 @@ To support archive and exhibition workflows where the only available source mast
 ## Features
 
 - Decodes 2.0 LtRt into 4.0 LCRS, mapped to 5.1 SMPTE channel order (L, R, C, LFE, LS, RS). The LFE channel is left empty, and the mono Surround signal is sent to both LS and RS.
-- Includes an LRC-only mode for decoding without surround output, ideal for 3.0 playback scenarios. Surround content stays in L/R at exactly its encoded level.
+- Includes an LRC-only mode for decoding without surround output, ideal for 3.0 playback scenarios. Like Full Logic mode it is constant-power, and out-of-phase content stays in L/R at exactly its encoded level.
 - Logic-based steering, calibrated against hardware: levels, dialogue separation and steering timing match to within about 1 dB on the material tested.
 - Constant-power matrix: unsteered (diffuse) sound is shared equally between all five outputs, so overall level stays steady whether or not anything is being steered.
 - Steering eases back towards the passive matrix on quiet passages, so hiss and reverb tails are not steered.
@@ -34,7 +34,7 @@ The plugin offers the following sliders for customization:
 - **Control Low Cut (Hz)** (20–500 Hz, default: 200 Hz): High-pass cutoff for the control signal used by the steering logic.
 - **Control High Cut (Hz)** (5000–15000 Hz, default: 10000 Hz): Low-pass cutoff for the control signal used by the steering logic.
 - **Surround Low Pass Filter (Hz)** (5000–10000 Hz, default: 7000 Hz): Applies a low-pass filter to the surround channel, with a default of 7000 Hz per Dolby's guidelines.
-- **Mode** (Full Logic LRCS (5.1) or LRC, default: Full Logic LRCS): Selects 4.0 LRCS decoding (5.1 output) or LRC decoding (no surround output). In LRC mode there is no surround steering: out-of-phase content stays in L/R at exactly its encoded level, and steering only removes center content from L/R. Both modes output in SMPTE channel order.
+- **Mode** (Full Logic LRCS (5.1) or LRC, default: Full Logic LRCS): Selects 4.0 LRCS decoding (5.1 output) or LRC decoding (no surround output). Both modes output in SMPTE channel order.
 - **Steering Strength** (0–2, default: 1.5): Controls how completely a dominant source is cancelled from the other outputs. 1.5 closely matches the performance of the SDU4 and is now the default. 
 - **Output Gain (dB)** (-20–0 dB, default: -3 dB): Adjusts the overall output gain for all channels.
 - **Surround Level (dB)** (-20–0 dB, default: -3 dB): Applies additional gain to the mono surround channel (in LS and RS), on top of the Output Gain. The default value of -3 dB aligns with Dolby's 5.1-Channel Production Guidelines.
@@ -75,7 +75,7 @@ A major update with new features. The core logic has been reworked to more close
 - **Low-level threshold:** steering eases back to the passive matrix below about −45 dBFS.
 - **Surround Noise Reduction (new):** decodes the surround noise reduction used in some Dolby Stereo encodes. Please note this is a basic implementation: quiet surround content has its treble (above ~1 kHz) turned down by up to 6 dB, loud surround content is left alone. It is a simplified approximation, not a full B-type decoder; where accuracy matters, leave it off and apply a dedicated B-type decoder to the surround output instead.
 - **Surround level**: unsteered surround content (ambience, score) now plays about 3 dB louder than in v0.3, matching the SDU4; hard surround effects are unchanged.
-- **LRC mode:** no surround steering. Surround content stays in L/R at exactly its encoded level, and steering only removes center content.
+- **LRC mode:** now constant-power, like Full Logic mode. There is no surround steering: surround content stays in L/R at exactly its encoded level, while in-phase content rests at 0.7071 and is steered as in Full Logic mode. The v0.3 cross-feed, which played surround content 1.3 dB hot, is gone.
 - **Defaults:** Bass Crossover 0 Hz (full-band steering) and Steering Strength 1.5. The passive bass matrix now matches the unsteered mid matrix, so the bands sum flat when the crossover is used.
 
 ### v0.3
