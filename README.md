@@ -55,7 +55,7 @@ The plugin offers the following sliders for customization:
 
 ## Notes
 
-- Steering Strength balances subtle against aggressive channel separation. 1.5 closely matches the SDU4; 2 gives the cleanest separation.
+- Steering Strength balances subtle against aggressive channel separation. 1.5 closely matches the SDU4; 2 gives increased separation.
 - In the plugin, the channel ID corresponds to the SMPTE channel order it outputs (e.g. LRCS).
 - Use the GUI (when enabled) to monitor output levels and the logic steering direction in real time, plotted on an X-Y axis: X for left/right movement and Y for front/back movement.
 - As this plugin aims to emulate the logic steering found in some cinema sound processors, you may notice certain audio artifacts that are an inherent characteristic of this type of matrix decoding, especially when using higher Steering Strength settings.
