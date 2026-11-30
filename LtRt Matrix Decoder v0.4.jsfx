@@ -228,9 +228,14 @@ L_mid = Lt - l_low;
 R_mid = Rt - r_low;
 
 // Fixed matrix for low (same as the unsteered mid matrix below, so the bands sum flat)
-front_rest = (slider6 == 1) ? 1 : 0.7071;   // LRC mode: fronts rest at the input level
-FL_low = front_rest * l_low;
-FR_low = front_rest * r_low;
+(slider6 == 1) ? (
+  // LRC mode: in-phase content at 0.7071, out-of-phase content at its encoded level
+  FL_low = 0.7071 * 0.5 * (l_low + r_low) + 0.5 * (l_low - r_low);
+  FR_low = 0.7071 * 0.5 * (l_low + r_low) - 0.5 * (l_low - r_low);
+) : (
+  FL_low = 0.7071 * l_low;
+  FR_low = 0.7071 * r_low;
+);
 FC_low = 0.5 * (l_low + r_low);
 S_low = 0.7071 * (l_low - r_low);
 
@@ -329,9 +334,10 @@ mode = slider6;
 );
 
 (mode == 1) ? (
-  // LRC mode: FL/FR stay at the input level and steering only removes centre content
-  FL_mid = L_mid - 0.5 * kf_smooth * (L_mid + R_mid);
-  FR_mid = R_mid - 0.5 * kf_smooth * (L_mid + R_mid);
+  // LRC mode (constant power): out-of-phase content is not steered and stays in FL/FR at encoded level.
+  m_gain = 0.7071 + 0.2929 * (kl_smooth + kr_smooth);
+  FL_mid = m_gain * (1 - kf_smooth) * 0.5 * (L_mid + R_mid) + 0.5 * (L_mid - R_mid);
+  FR_mid = m_gain * (1 - kf_smooth) * 0.5 * (L_mid + R_mid) - 0.5 * (L_mid - R_mid);
 ) : (
   // Full Logic mode
   FL_mid = 0.7071 * (L_mid + 0.4142 * kl_smooth * L_mid - 0.5 * kf_smooth * (L_mid + R_mid) - 0.5 * kb_smooth * (L_mid - R_mid));
