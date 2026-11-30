@@ -68,7 +68,7 @@ The plugin offers the following sliders for customization:
 A major update with new features. The core logic has been reworked to more closely match the performance of post-production matrix decoders and cinema sound processors. Going forward, previous versions will remain in the repo. 
 
 - **Matrix:** the Fosgate-inspired coefficients have now been replaced by a constant-power matrix.
-- **Steering law:** each steering gain is now based on the ratio of the weaker to the stronger level on its axis, rather than on a dB difference. Steering Strength scales it (2 = exact cancellation; 1.5, the new default, follows the SDU4).
+- **Steering law:** each steering gain is now based on the ratio of the weaker to the stronger level on its axis, rather than on a dB difference. Steering Strength scales it (2 = full cancellation of a dominant source; 1.5, the new default, follows the SDU4).
 - **Steering detectors:** short level averages with a 40 ms memory, which lets go quickly only for the direction currently steered to. Swaps between opposite directions stay fast, while moves between axes settle more gradually. Steering fades in over the first 6 dB of dominance, so diffuse sound is not steered at random.
 - **Low-level threshold:** steering eases back to the passive matrix below about −45 dBFS.
 - **Surround Noise Reduction (new):** decodes the surround noise reduction used in some Dolby Stereo encodes. Please note this is a basic implementation: quiet surround content has its treble (above ~1 kHz) turned down by up to 6 dB, loud surround content is left alone. It is a simplified approximation, not a full B-type decoder; where accuracy matters, leave it off and apply a dedicated B-type decoder to the surround output instead.
